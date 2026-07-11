@@ -1,0 +1,20 @@
+name: validate-contributions
+
+# Every PR that touches contributions/ is auto-checked, so the community can add data safely.
+on:
+  pull_request:
+    paths: ["contributions/**", "pipeline.py"]
+  push:
+    branches: [main]
+    paths: ["contributions/**", "pipeline.py"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests certifi
+      - name: Validate all contributions (no network)
+        run: python pipeline.py --validate

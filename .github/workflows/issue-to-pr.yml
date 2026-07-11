@@ -1,0 +1,47 @@
+name: issue-to-contribution
+
+# Non-devs never touch Git: a submitted "Add / claim a studio" issue is parsed into a
+# contribution file and opened as a PR automatically. That PR is then gated by the normal
+# strict auto-merge check — a garbled parse fails validation and waits for a human.
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  convert:
+    if: contains(github.event.issue.labels.*.name, 'contribution')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+
+      - name: Parse issue into a contribution file
+        id: parse
+        env:
+          ISSUE_BODY: "${{ github.event.issue.body }}"
+          ISSUE_NUMBER: "${{ github.event.issue.number }}"
+          ISSUE_DATE: "${{ github.event.issue.created_at }}"
+        run: python scripts/issue_to_contribution.py
+
+      - name: Open a contribution PR
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          SLUG="${{ steps.parse.outputs.slug }}"
+          ISSUE="${{ github.event.issue.number }}"
+          BRANCH="contrib/${SLUG}-issue-${ISSUE}"
+          git config user.name  "games-archive-bot"
+          git config user.email "actions@github.com"
+          git checkout -b "$BRANCH"
+          git add contributions/
+          git commit -m "contrib: add ${SLUG} (from issue #${ISSUE})"
+          git push -f origin "$BRANCH"
+          gh pr create --title "[contrib] ${SLUG} (issue #${ISSUE})" \
+            --body "Auto-generated from issue #${ISSUE}. Closes #${ISSUE}. Only touches \`contributions/\`, so strict validation decides the merge." \
+            --head "$BRANCH" || echo "PR may already exist for this issue"
+          gh issue comment "$ISSUE" \
+            --body "✅ Turned your submission into a pull request — no Git needed on your side. It'll merge automatically once it passes validation. Thanks for helping map the sector! 🎮🇳🇬"

@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-07-11T14:34:17+00:00",
+  "user_agent": "NaijaGamesArchive/0.2 (open dataset by Apex Grid Technologies; +https://www.apexgridapps.com)",
+  "fetches": [
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=ChopUp&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:33:54+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=ChopUp&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:33:55+00:00"
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Gamr&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:33:57+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=Gamr&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:33:58+00:00"
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Gamsole&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:33:59+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=Gamsole&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:00+00:00"
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Kucheza+Gaming&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:02+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=Kucheza&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:03+00:00"
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Kuluya&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:04+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=Kuluya&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:06+00:00"
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Kunda+Kids&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:07+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=Kunda&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:08+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/appdetails?appids=4245280",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:10+00:00"
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Maliyo+Games&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:11+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=Maliyo&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:12+00:00"
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Manrad+Games&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:14+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=Manrad&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:15+00:00"
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Nnamdi+Okwuadigbo&format=json",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:16+00:00"
+    },
+    {
+      "url": "https://store.steampowered.com/api/storesearch/?term=Nnamdi&cc=us&l=en",
+      "status": 200,
+      "retrieved_at": "2026-07-11T14:34:17+00:00"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""
+Import Google Form responses (published as CSV) into contributions/*.json.
+
+How it fits together:
+  Google Form  →  Google Sheet  →  (File ▸ Share ▸ Publish to web ▸ CSV)  →  public CSV URL
+  A scheduled GitHub Action (form-import.yml) runs this script, which:
+    1. fetches the CSV,
+    2. converts each NEW response row into a contribution,
+    3. strict-validates it with the trusted pipeline,
+    4. writes clean ones to contributions/ (they get committed and the dataset self-rebuilds),
+       and parks borderline ones in pending_review/ for a human — never silently published.
+
+Idempotent: a per-response key (timestamp|name) is recorded in .form_imported.txt so re-runs
+never double-import. Studios already present in contributions/ are skipped (curated data wins).
+
+Usage:
+    python scripts/import_form.py <csv-url-or-local-path>
+    FORM_CSV_URL=<url> python scripts/import_form.py
+"""
+from __future__ import annotations
+import csv, io, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pipeline  # trusted: reuse slugify() + validate()
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTRIB = os.path.join(ROOT, "contributions")
+REVIEW = os.path.join(ROOT, "pending_review")
+STATE = os.path.join(ROOT, ".form_imported.txt")
+
+METRIC_HEADERS = {           # form column keyword -> metric field
+    "total downloads": "total_downloads",
+    "team size": "staff",
+    "staff": "staff",
+    "year founded": "founded_year",
+    "annual revenue": "revenue_usd_annual",
+    "funding": "funding_usd",
+    "number of games": "games_count",
+}
+
+
+def field_for(header: str):
+    """Map a Google-Form column header to our field key (or a ('metric', field) tuple)."""
+    h = header.strip().lower()
+    if "timestamp" in h:
+        return None
+    if "email" in h:                       # in case the form collects it — we ignore it
+        return None
+    if "name" in h and "linkedin" not in h and "other" not in h:
+        return "name"
+    if "how is it nigerian" in h or ("nigerian" in h and "name" not in h):
+        return "nexus"
+    if h.startswith("type") or h == "type" or "what type" in h:
+        return "type"
+    if "city" in h or "state" in h:
+        return "city_state"
+    if "website" in h:
+        return "website"
+    if "linkedin" in h:
+        return "linkedin_url"
+    if "other links" in h or "other link" in h:
+        return "other_links"
+    if "own studio" in h or "your own" in h or "submitting your own" in h:
+        return "own"
+    if "proof" in h or "ownership" in h:
+        return "evidence_url"
+    if "number of games" in h:
+        return ("metric", "games_count")
+    for kw, fld in METRIC_HEADERS.items():
+        if kw in h:
+            return ("metric", fld)
+    if "games shipped" in h or "titles" in h:
+        return "games_block"
+    if "anything else" in h or "notes" in h:
+        return "notes"
+    return None
+
+
+def to_int(v):
+    num = re.sub(r"[^\d.]", "", str(v or ""))
+    if not num:
+        return None
+    try:
+        return int(float(num))
+    except ValueError:
+        return None
+
+
+def row_to_contribution(row: dict, timestamp: str) -> dict:
+    vals, metrics = {}, []
+    for header, value in row.items():
+        f = field_for(header or "")
+        if not f or value is None or not str(value).strip():
+            continue
+        v = str(value).strip()
+        if isinstance(f, tuple):                     # a metric column
+            n = to_int(v)
+            if n is not None:
+                metrics.append({"field": f[1], "value": n})
+        else:
+            vals[f] = v
+
+    # normalize dropdown text -> our enums
+    type_map = {"studio": "studio", "solo": "solo", "agency": "agency", "publisher": "publisher"}
+    t = next((tv for k, tv in type_map.items() if k in vals.get("type", "").lower()), "unknown")
+    nexus_map = {"hq in nigeria": "hq_in_ng", "abroad": "ng_founder_diaspora",
+                 "market focus": "ng_market_focus"}
+    nx = next((nv for k, nv in nexus_map.items() if k in vals.get("nexus", "").lower()), "unknown")
+    is_self = vals.get("own", "").lower().startswith("yes")
+
+    city = state = None
+    if vals.get("city_state"):
+        bits = [b.strip() for b in vals["city_state"].split(",")]
+        city = bits[0] or None
+        state = bits[1] if len(bits) > 1 else bits[0]
+
+    notes = " | ".join(x for x in (vals.get("games_block"), vals.get("notes"),
+                       (f"other links: {vals['other_links']}" if vals.get("other_links") else None)) if x)
+
+    return {
+        "name": vals.get("name", "").strip(),
+        "type": t,
+        "hq_state": state,
+        "hq_city": city,
+        "nigerian_nexus": nx,
+        "website": vals.get("website"),
+        "linkedin_url": vals.get("linkedin_url"),
+        "submitted_by": "self" if is_self else "community",
+        "submitted_at": (timestamp or "")[:10],
+        "claim_status": "self_reported" if is_self else "unclaimed",
+        "evidence_url": vals.get("evidence_url"),
+        "discovery_source": "google-form",
+        "notes": notes or None,
+        "self_reported_metrics": metrics,
+        "games": [],
+    }
+
+
+def load_state():
+    if not os.path.exists(STATE):
+        return set()
+    with open(STATE, encoding="utf-8") as f:
+        return set(line.strip() for line in f if line.strip())
+
+
+def append_state(keys):
+    with open(STATE, "a", encoding="utf-8") as f:
+        for k in keys:
+            f.write(k + "\n")
+
+
+def fetch_csv(source: str) -> str:
+    if source.startswith("http"):
+        import requests
+        try:
+            import certifi
+            verify = certifi.where()
+        except Exception:
+            verify = True
+        r = requests.get(source, timeout=30, verify=verify,
+                         headers={"User-Agent": pipeline.UA})
+        r.raise_for_status()
+        return r.text
+    with open(source, encoding="utf-8") as f:
+        return f.read()
+
+
+def main():
+    source = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("FORM_CSV_URL", "")
+    if not source:
+        print("No form source. Set FORM_CSV_URL (repo variable) or pass a CSV path/URL. Skipping.")
+        _out(0, 0)
+        return
+
+    text = fetch_csv(source)
+    rows = list(csv.DictReader(io.StringIO(text)))
+    print(f"Fetched {len(rows)} response row(s).")
+
+    state = load_state()
+    new_keys, imported, flagged, skipped = [], 0, 0, 0
+    os.makedirs(CONTRIB, exist_ok=True)
+
+    for row in rows:
+        ts = next((v for k, v in row.items() if k and "timestamp" in k.lower()), "")
+        name = next((str(v).strip() for k, v in row.items()
+                     if field_for(k or "") == "name" and v), "")
+        if not name:
+            continue
+        key = f"{ts}|{name}".strip("|")
+        if key in state:
+            continue
+
+        contrib = row_to_contribution(row, ts)
+        slug = pipeline.slugify(contrib["name"])
+        new_keys.append(key)
+
+        dest = os.path.join(CONTRIB, f"{slug}.json")
+        if os.path.exists(dest):
+            print(f"  = {slug}: already in dataset — skipped (curated data wins)")
+            skipped += 1
+            continue
+
+        errs, warns = pipeline.validate(contrib, dest)
+        if errs or warns:                      # strict: any warning parks it for a human
+            os.makedirs(REVIEW, exist_ok=True)
+            with open(os.path.join(REVIEW, f"{slug}.json"), "w", encoding="utf-8") as f:
+                json.dump({**contrib, "_review_reasons": errs + warns}, f, indent=2, ensure_ascii=False)
+            print(f"  ⚠ {slug}: parked in pending_review/ ({'; '.join(errs + warns)})")
+            flagged += 1
+        else:
+            with open(dest, "w", encoding="utf-8") as f:
+                json.dump(contrib, f, indent=2, ensure_ascii=False)
+            print(f"  ✓ {slug}: imported")
+            imported += 1
+
+    if new_keys:
+        append_state(new_keys)
+    print(f"\nImported {imported}, flagged {flagged}, skipped {skipped} (of {len(new_keys)} new).")
+    _out(imported, flagged)
+
+
+def _out(imported, flagged):
+    gh = os.environ.get("GITHUB_OUTPUT")
+    if gh:
+        with open(gh, "a", encoding="utf-8") as f:
+            f.write(f"imported={imported}\nflagged={flagged}\n")
+
+
+if __name__ == "__main__":
+    main()

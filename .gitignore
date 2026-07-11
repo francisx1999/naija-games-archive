@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Claude Code local settings — not for publication
+.claude/
+
+# Internal design doc — marked private, references internal RaaS systems. Keep OUT of the public repo.
+DESIGN_nigerian_games_archive.md

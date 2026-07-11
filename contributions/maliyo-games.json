@@ -1,0 +1,26 @@
+{
+  "name": "Maliyo Games",
+  "type": "studio",
+  "hq_state": "Lagos",
+  "hq_city": "Lagos",
+  "nigerian_nexus": "hq_in_ng",
+  "website": null,
+  "socials": {},
+  "submitted_by": "maintainer",
+  "submitted_at": "2026-07-11",
+  "claim_status": "unclaimed",
+  "evidence_url": null,
+  "discovery_source": "doc-appendix-a; press",
+  "notes": "Casual/mobile studio; African-themed games",
+  "self_reported_metrics": [
+    {
+      "field": "staff",
+      "value": 30
+    },
+    {
+      "field": "founded_year",
+      "value": 2012
+    }
+  ],
+  "games": []
+}

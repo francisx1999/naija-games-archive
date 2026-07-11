@@ -1,0 +1,68 @@
+name: auto-merge-contributions
+
+# Hands-off acceptance: a PR that ONLY adds/edits contributions/*.json and passes STRICT
+# validation is merged automatically. No maintainer action required.
+#
+# Safety design:
+#   - pull_request_target runs THIS workflow + the validator from the trusted base branch,
+#     so a PR cannot alter the pipeline or this workflow to bypass checks.
+#   - We only copy the PR's contributions/*.json (pure data) and validate them with the
+#     base-branch pipeline. No PR-supplied code is ever executed.
+#   - Any PR touching files outside contributions/ is left for a human (not auto-merged).
+#   - --strict makes warnings (implausible numbers, gambling-word flag, missing evidence)
+#     block the merge and fall to human review.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # base branch = trusted pipeline.py + workflow
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests certifi
+
+      - name: Guard — PR must touch ONLY contributions/*.json
+        id: guard
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          PR=${{ github.event.pull_request.number }}
+          FILES=$(gh pr diff "$PR" --repo "${{ github.repository }}" --name-only)
+          echo "Changed files:"; echo "$FILES"
+          if echo "$FILES" | grep -vqE '^contributions/[^/]+\.json$'; then
+            echo "outside=true" >> "$GITHUB_OUTPUT"
+          fi
+          if echo "$FILES" | grep -qiE '^contributions/TEMPLATE\.json$'; then
+            echo "outside=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Flag for human review (touches code/workflows/template)
+        if: steps.guard.outputs.outside == 'true'
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          PR=${{ github.event.pull_request.number }}
+          gh pr comment "$PR" --repo "${{ github.repository }}" \
+            --body "🔎 This PR changes files outside \`contributions/\` (code, workflow, or the template), so it won't auto-merge — a human will take a look."
+          exit 1
+
+      - name: Copy the PR's contribution files (data only, not executed)
+        run: |
+          git fetch origin "pull/${{ github.event.pull_request.number }}/head:prhead"
+          git checkout prhead -- contributions/
+
+      - name: Strict validate with the trusted base pipeline
+        run: python pipeline.py --validate --strict
+
+      - name: Auto-merge ✅
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          PR=${{ github.event.pull_request.number }}
+          gh pr merge "$PR" --repo "${{ github.repository }}" --squash --delete-branch
+          gh pr comment "$PR" --repo "${{ github.repository }}" \
+            --body "🟢 Passed strict validation and touches only contribution data — merged automatically. Welcome to the archive! The dataset will rebuild itself. 🎮🇳🇬"

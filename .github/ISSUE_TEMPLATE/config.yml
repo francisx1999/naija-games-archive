@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📝 Prefer a form? (non-technical)
+    url: https://forms.gle/REPLACE_WITH_YOUR_GOOGLE_FORM
+    about: Fill a simple Google Form — we import it into the dataset for you.
+  - name: 📁 Comfortable with code? Open a PR
+    url: https://github.com/REPLACE_OWNER/naija-games-archive/blob/main/CONTRIBUTING.md
+    about: Copy contributions/TEMPLATE.json to contributions/<your-studio>.json and open a PR.

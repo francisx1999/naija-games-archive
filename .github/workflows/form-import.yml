@@ -1,0 +1,49 @@
+name: import-google-form
+
+# Pulls Google Form responses (published as CSV) into the dataset with no human in the loop:
+#   fetch CSV → convert new rows → strict-validate → commit clean ones (dataset self-rebuilds),
+#   park borderline ones in pending_review/ and open a review issue.
+#
+# One-time setup: publish the responses Sheet as CSV (File ▸ Share ▸ Publish to web ▸ CSV),
+# then add the link as a repo variable named FORM_CSV_URL
+# (Settings ▸ Secrets and variables ▸ Actions ▸ Variables). See docs/google-form-setup.md.
+on:
+  schedule:
+    - cron: "0 6 * * *"     # daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests certifi
+
+      - name: Import new form responses
+        id: import
+        env:
+          FORM_CSV_URL: "${{ vars.FORM_CSV_URL }}"
+        run: python scripts/import_form.py
+
+      - name: Commit new contributions & state
+        run: |
+          git config user.name  "games-archive-bot"
+          git config user.email "actions@github.com"
+          git add contributions/ pending_review/ .form_imported.txt 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "chore: import Google Form responses [skip ci]"
+          git push || echo "nothing to push"
+
+      - name: Open a review issue for parked submissions
+        if: steps.import.outputs.flagged != '0' && steps.import.outputs.flagged != ''
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          gh issue create \
+            --title "🔎 ${{ steps.import.outputs.flagged }} form submission(s) need review" \
+            --body "Some Google Form responses were parked in \`pending_review/\` because they tripped a validation warning (implausible number, gambling word, or a self-claim with no evidence). Review each file: fix and move it into \`contributions/\`, or delete it. See docs/google-form-setup.md." \
+            || echo "could not open issue (check Actions permissions)"

@@ -1,0 +1,27 @@
+{
+  "name": "Gamsole",
+  "type": "studio",
+  "hq_state": "Lagos",
+  "hq_city": "Lagos",
+  "nigerian_nexus": "hq_in_ng",
+  "website": null,
+  "socials": {},
+  "submitted_by": "maintainer",
+  "submitted_at": "2026-07-11",
+  "claim_status": "unclaimed",
+  "evidence_url": null,
+  "discovery_source": "wikipedia; doc-appendix-a",
+  "notes": "35+ titles; 10M+ downloads (self-reported)",
+  "self_reported_metrics": [
+    {
+      "field": "total_downloads",
+      "value": 10000000,
+      "note": "self-reported/company claim"
+    },
+    {
+      "field": "games_count",
+      "value": 35
+    }
+  ],
+  "games": []
+}

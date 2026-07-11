@@ -1,0 +1,74 @@
+name: "➕ Add / claim a Nigerian game studio or developer"
+description: "No coding needed — fill this in and a maintainer adds you to the open dataset."
+title: "[studio] <name>"
+labels: ["contribution", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping the Nigerian games sector measure itself! 🎮🇳🇬
+        Everything you submit is **public and open (CC BY-SA 4.0)**. Numbers you give are
+        labelled **🟡 self-reported** until we can corroborate them against a public source
+        (then they turn **🟢 verified**). Report only what you're comfortable making public.
+  - type: input
+    id: name
+    attributes:
+      label: Studio / developer name
+    validations: {required: true}
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [studio, solo, agency, publisher, unknown]
+    validations: {required: true}
+  - type: dropdown
+    id: nexus
+    attributes:
+      label: Nigerian nexus
+      description: How is it Nigerian?
+      options: [hq_in_ng, ng_founder_diaspora, ng_market_focus, unknown]
+    validations: {required: true}
+  - type: input
+    id: city
+    attributes: {label: City / State, placeholder: "Lagos, Lagos"}
+  - type: input
+    id: website
+    attributes: {label: Website}
+  - type: input
+    id: linkedin
+    attributes:
+      label: LinkedIn (company or founder profile)
+      description: Strongest identity anchor. We store the link only — we never scrape LinkedIn. Doubles as your proof of ownership.
+      placeholder: "https://www.linkedin.com/company/…"
+  - type: input
+    id: socials
+    attributes: {label: Other links (X, itch, Play, Steam, GitHub…)}
+  - type: dropdown
+    id: submitted_by
+    attributes:
+      label: Are you submitting your OWN studio?
+      description: You may only mark self-reported numbers for a studio you represent.
+      options: ["Yes — this is my studio (self)", "No — I know of it (community)"]
+    validations: {required: true}
+  - type: input
+    id: evidence
+    attributes:
+      label: Proof of ownership (for self-claims)
+      description: A link from your official site/social confirming you represent it → lets us mark you 🟢 verified.
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Optional numbers (self-reported)
+      description: "One per line, only what you want public. Accepted: total_downloads, revenue_usd_annual, staff, founded_year, funding_usd, games_count"
+      placeholder: |
+        total_downloads: 5000000
+        staff: 12
+        founded_year: 2019
+  - type: textarea
+    id: games
+    attributes:
+      label: Games shipped (optional)
+      placeholder: "Title — platform(s) — approx downloads — store link"
+  - type: textarea
+    id: notes
+    attributes: {label: Anything else the sector should know}

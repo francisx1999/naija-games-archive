@@ -1,0 +1,34 @@
+name: build-dataset
+
+# Rebuilds ./data/ automatically so nobody has to run the pipeline by hand:
+#   - when contributions change (a merged PR)
+#   - on a monthly schedule (re-runs Wikipedia/Steam enrichment; install buckets move slowly)
+#   - on demand (Actions tab → Run workflow)
+on:
+  push:
+    branches: [main]
+    paths: ["contributions/**", "pipeline.py"]
+  schedule:
+    - cron: "0 3 1 * *"   # 03:00 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write          # allow the action to commit the rebuilt dataset back
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests certifi duckdb
+      - name: Build dataset
+        run: python pipeline.py
+      - name: Commit refreshed data
+        run: |
+          git config user.name  "games-archive-bot"
+          git config user.email "actions@github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "chore: auto-rebuild dataset [skip ci]"
+          git push

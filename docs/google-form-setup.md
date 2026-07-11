@@ -13,8 +13,21 @@ Google Form  →  responses Sheet  →  Publish to web (CSV)  →  scheduled Act
    borderline rows → pending_review/ + a review issue (the only thing a human ever looks at)
 ```
 
-## Step 1 — Create the form (copy these questions exactly)
+## Step 1 — Create the form
 
+### ⭐ Easiest: let a script build it (zero typing)
+Use **[`scripts/create_google_form.gs`](../scripts/create_google_form.gs)** — it creates the entire
+form (all 17 questions, dropdowns, required fields) automatically:
+1. Open [script.google.com](https://script.google.com) → **New project**.
+2. Paste the whole `.gs` file in → **Save** → **Run** (approve the one-time permission prompt).
+3. Open **View ▸ Logs** — it prints the form's **edit** and **responder** links. Done.
+
+*(Google Forms cannot import an Excel/CSV to build a form — that feature doesn't exist. The script
+is the true one-click path. A reference spreadsheet is included at
+[`docs/naija-games-form-questions.xlsx`](naija-games-form-questions.xlsx) for copy-pasting if you'd
+rather build it by hand.)*
+
+### Or build it by hand (copy these questions exactly)
 Make a new Google Form. **Turn OFF "Collect email addresses"** (Settings ▸ Responses) so no personal
 data is published. Add these questions in order. The importer matches on the **keywords in each
 question**, so keep the wording close — you can rephrase around them, but keep the bold keyword.

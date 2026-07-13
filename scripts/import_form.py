@@ -123,6 +123,25 @@ def field_for(header: str):
     return None
 
 
+def iso_date(ts: str):
+    """Google Form timestamp -> 'YYYY-MM-DD', or None if it can't be read.
+
+    Forms writes the responses sheet in the sheet's locale, e.g. '7/13/2026 13:12:19' (US) —
+    so a naive ts[:10] yields '7/13/2026 ', which is not a date. submitted_at feeds the FX rate
+    lookup, so getting this wrong picks the wrong exchange rate (or none at all).
+    """
+    ts = (ts or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}", ts):                 # already ISO
+        return ts[:10]
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})", ts)       # M/D/YYYY or D/M/YYYY
+    if m:
+        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        month, day = (b, a) if a > 12 else (a, b)           # >12 can only be the day
+        if 1 <= month <= 12 and 1 <= day <= 31:
+            return f"{y:04d}-{month:02d}-{day:02d}"
+    return None                                             # unreadable: never invent a date
+
+
 def to_int(v):
     num = re.sub(r"[^\d.]", "", str(v or ""))
     if not num:
@@ -190,7 +209,7 @@ def row_to_contribution(row: dict, timestamp: str) -> dict:
         "website": vals.get("website"),
         "linkedin_url": vals.get("linkedin_url"),
         "submitted_by": "self" if is_self else "community",
-        "submitted_at": (timestamp or "")[:10],
+        "submitted_at": iso_date(timestamp),
         "claim_status": "self_reported" if is_self else "unclaimed",
         "evidence_url": vals.get("evidence_url"),
         "discovery_source": "google-form",

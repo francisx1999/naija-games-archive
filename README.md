@@ -67,7 +67,7 @@ human instead. The dataset then rebuilds itself.
 turns it into a contribution PR automatically, which the same auto-merge gate then decides.
 
 **🔗 Google Form (no code, no GitHub account):** for non-technical founders —
-**[fill the form on your phone](https://docs.google.com/forms/d/e/1FAIpQLSdXv8lVNmOJMDxLhHUYUoiQ2cqXB3rTEm1vN22IKVvj3euQLw/viewform)**
+**[fill the form on your phone](https://forms.gle/kPH5i5Rear4wTu7B7)**
 and a scheduled importer adds you to the dataset, hands-off. Setup:
 [`docs/google-form-setup.md`](docs/google-form-setup.md).
 

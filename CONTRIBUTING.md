@@ -26,7 +26,7 @@ submit. A maintainer converts it into a data file. Easiest path for studio found
    gambling word, a self-claim with no evidence) are held for a human instead.
 
 ### 3. 🔗 Google Form (non-technical — no GitHub account needed)
-**→ [Add your studio via the form](https://docs.google.com/forms/d/e/1FAIpQLSdXv8lVNmOJMDxLhHUYUoiQ2cqXB3rTEm1vN22IKVvj3euQLw/viewform)**
+**→ [Add your studio via the form](https://forms.gle/kPH5i5Rear4wTu7B7)**
 
 Fill it in on your phone. A scheduled importer converts new responses into contributions
 automatically, strict-validates them, and adds the clean ones to the dataset — no maintainer in the

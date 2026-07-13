@@ -25,7 +25,10 @@ function createNaijaGamesForm() {
   form.setDescription(
     'Help map Nigeria’s game-development sector. This is a free, open dataset (CC BY-SA 4.0) ' +
     'by Apex Grid Technologies. Numbers you give are labelled “self-reported” until an ' +
-    'independent public source corroborates them. Only report what you’re happy to make public.');
+    'independent public source corroborates them. Only report what you’re happy to make public — ' +
+    'responses become part of the public dataset. Money: give figures in your own currency ' +
+    '(₦, $, £, €…) and pick the currency below — we convert to USD ourselves, at the rate for the ' +
+    'date you submit, and keep your original number too. Never convert it yourself.');
   form.setCollectEmail(false);       // no personal data collected
   form.setProgressBar(true);
 

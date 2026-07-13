@@ -97,6 +97,25 @@ The archive is emitted as CSV, JSON, and a DuckDB database. The schema separates
 - **`revenue_estimates`** — one row per *(game, method)*: `gross_usd_low/_mid/_high`, `confidence`,
   `inputs_json` (the raw numbers used), and a travelling "modeled, not audited" disclaimer.
 
+### 4.1 Currency: raw figure kept, USD derived at a dated rate
+
+A money figure is meaningless without its unit, and Nigerian studios think in naira while
+cross-country comparison demands dollars. The archive refuses to choose between the two.
+
+Contributors report money in the currency they actually track (₦, or £/€/$ for diaspora studios) and
+**never convert it themselves**. The pipeline stores the **raw figure** (`revenue_ngn_annual`) and
+derives a **USD twin** (`revenue_usd_annual`) using the exchange rate in effect **on that
+submission's own date**, from a dated table (`fx_rates.json`). Both rows are published; the derived
+row carries the rate and rate-date in its `note`, so any figure can be audited or recomputed.
+
+Dating the rate is not a detail. The naira moved from ~₦416/$ (2022) to ~₦1,550/$ (2025), so
+converting a 2022 figure at today's rate would understate that studio ~4×. Conversely, reading a
+naira figure as dollars would overstate it ~1,500× — so a money value whose currency cannot be
+determined is **never assumed to be USD**; it is held for human review rather than published.
+
+This is the same principle as the provenance tiers: keep the source value, derive transparently,
+and never destroy the original.
+
 ## 5. Revenue estimation methodology
 
 Because true revenue is unobtainable, revenue is **modeled** from public signals and published as a
@@ -201,6 +220,15 @@ Stated plainly, not hidden:
 - **App Store estimates are structurally weaker than Play** (no install count).
 - **Self-reports may be optimistic.** This is mitigated, not eliminated, by the verified tier,
   sanity bands, and always-visible labelling — never by presenting a claim as fact.
+- **FX rates are a published assumption, not a measurement.** USD figures derived from naira depend
+  on `fx_rates.json`; the table is dated and versioned, and every derived value records the rate it
+  used, but a different rate source (official window vs. parallel market) would yield different
+  dollar figures. Treat converted values as *derived*, and prefer the raw local-currency row when
+  the exact number matters.
+- **Form responses are public before review.** The Google Form's responses sheet is published as CSV
+  so the importer can read it without credentials; that URL is world-readable. Submissions are
+  intended for a public dataset (CC BY-SA 4.0) and the form says so, but a response parked for
+  human review is already visible at that URL.
 
 ## 11. Roadmap
 

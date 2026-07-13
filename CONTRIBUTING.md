@@ -26,9 +26,35 @@ submit. A maintainer converts it into a data file. Easiest path for studio found
    gambling word, a self-claim with no evidence) are held for a human instead.
 
 ### 3. 🔗 Google Form (non-technical — no GitHub account needed)
-Fill a simple form on your phone. A scheduled importer converts new responses into contributions
+**→ [Add your studio via the form](https://docs.google.com/forms/d/e/1FAIpQLSdXv8lVNmOJMDxLhHUYUoiQ2cqXB3rTEm1vN22IKVvj3euQLw/viewform)**
+
+Fill it in on your phone. A scheduled importer converts new responses into contributions
 automatically, strict-validates them, and adds the clean ones to the dataset — no maintainer in the
 loop. Setup and the exact question list: [`docs/google-form-setup.md`](docs/google-form-setup.md).
+
+Everything you submit becomes part of a **public** open dataset (CC BY-SA 4.0) — please don't put
+anything in the form you wouldn't want published.
+
+## Money: report it in your own currency
+
+**Never convert your figures yourself.** Report revenue and funding in the currency you actually
+track — naira for most Nigerian studios, or £/€/$ if that's what you use — and tell us which
+currency it is (the form asks; in JSON, the field name or a `"currency"` key says so).
+
+We keep your **raw figure** and derive the **USD equivalent** ourselves, using the exchange rate in
+effect *on the date you submitted* (from [`fx_rates.json`](fx_rates.json)) — not today's rate, since
+the naira moved from ~₦416/$ in 2022 to ~₦1,550/$ in 2025. Both rows are published, and the derived
+row records the exact rate used, so anyone can check or recompute it.
+
+| You track in | Use these fields |
+|---|---|
+| ₦ Naira | `revenue_ngn_annual`, `funding_ngn` |
+| $ USD | `revenue_usd_annual`, `funding_usd` |
+| anything else | `revenue_annual`, `funding` **+** `"currency": "GBP"` (EUR/CAD/ZAR/GHS/KES also supported) |
+
+A money figure whose currency we can't determine is **never assumed to be dollars** — it's held for
+human review. Reading ₦5,000,000 as $5,000,000 would overstate a studio by ~1,500×, and this archive
+exists precisely to not do that.
 
 ## The one rule that keeps this trustworthy
 - Set `"submitted_by": "self"` **only for a studio you actually represent.** Add an `evidence_url`

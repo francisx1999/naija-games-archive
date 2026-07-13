@@ -66,12 +66,20 @@ human instead. The dataset then rebuilds itself.
 **📝 GitHub issue (no code):** *Issues → New issue → "Add / claim a studio"*, fill the form. A bot
 turns it into a contribution PR automatically, which the same auto-merge gate then decides.
 
-**🔗 Google Form (no code, no GitHub account):** for non-technical founders — fill a form on your
-phone and a scheduled importer adds you to the dataset, hands-off. Setup:
+**🔗 Google Form (no code, no GitHub account):** for non-technical founders —
+**[fill the form on your phone](https://docs.google.com/forms/d/e/1FAIpQLSdXv8lVNmOJMDxLhHUYUoiQ2cqXB3rTEm1vN22IKVvj3euQLw/viewform)**
+and a scheduled importer adds you to the dataset, hands-off. Setup:
 [`docs/google-form-setup.md`](docs/google-form-setup.md).
 
 All three doors feed one intake and pass through the same strict validation. Nobody has to
 babysit them.
+
+**💱 Report money in your own currency — never convert it yourself.** Give us the naira (or £/€/$)
+figure you actually track and say which currency it is. We keep your raw number *and* derive the USD
+equivalent at the exchange rate in effect **on your submission's date** (not today's — the naira went
+from ~₦416/$ to ~₦1,550/$ between 2022 and 2025), recording the rate on the derived row so anyone can
+recompute it. A figure whose currency we can't determine is never assumed to be dollars; it's held
+for review. See [`CONTRIBUTING.md`](CONTRIBUTING.md#money-report-it-in-your-own-currency).
 
 **LinkedIn = your verification anchor.** Add your company/founder LinkedIn — we store the link only
 (never scraped). It's the strongest proof you're real and Nigerian, and it doubles as your

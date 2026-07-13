@@ -1,0 +1,93 @@
+{
+  "_comment": [
+    "Units of each currency per 1 USD, by effective date. Used to derive USD figures from money",
+    "reported in whatever currency the contributor actually thinks in.",
+    "",
+    "Conversion picks the latest rate dated at or before the figure's own date (submitted_at or",
+    "as_of), so a 2022 naira revenue converts at 2022 rates, not today's. Every derived metric",
+    "records the rate and rate_date it used, and the raw figure is always kept alongside it, so any",
+    "value can be recomputed or corrected later by editing this file and re-running pipeline.py.",
+    "",
+    "NGN is the primary case (Nigerian studios). The others exist for diaspora studios",
+    "(nigerian_nexus = ng_founder_diaspora) who report in their country of residence's currency.",
+    "A currency NOT listed here is never guessed: the raw figure is kept, no USD twin is derived,",
+    "and the row is flagged for human review.",
+    "",
+    "WARNING: these are APPROXIMATE midpoints and are NOT yet verified against a citable source.",
+    "Set verified=true and fill in `source` only once they are checked against a dated public FX",
+    "series (e.g. CBN for NGN). Naira devalued ~4x between 2022 and 2024, so dating matters more",
+    "here than in most datasets."
+  ],
+  "base": "USD",
+  "verified": false,
+  "source": "TODO: cite a dated public FX series (CBN for NGN) before publishing these as fact",
+  "rates": {
+    "NGN": {
+      "2015-01-01": 197.0,
+      "2016-06-20": 282.0,
+      "2017-01-01": 305.0,
+      "2019-01-01": 306.0,
+      "2020-03-20": 360.0,
+      "2021-01-01": 380.0,
+      "2021-05-24": 410.0,
+      "2022-01-01": 416.0,
+      "2023-01-01": 448.0,
+      "2023-06-14": 750.0,
+      "2023-12-01": 900.0,
+      "2024-02-01": 1500.0,
+      "2024-07-01": 1600.0,
+      "2025-01-01": 1550.0
+    },
+    "USD": {
+      "2015-01-01": 1.0
+    },
+    "GBP": {
+      "2019-01-01": 0.78,
+      "2021-01-01": 0.73,
+      "2022-01-01": 0.80,
+      "2023-01-01": 0.81,
+      "2024-01-01": 0.79,
+      "2025-01-01": 0.78
+    },
+    "EUR": {
+      "2019-01-01": 0.89,
+      "2021-01-01": 0.85,
+      "2022-01-01": 0.95,
+      "2023-01-01": 0.92,
+      "2024-01-01": 0.92,
+      "2025-01-01": 0.95
+    },
+    "CAD": {
+      "2019-01-01": 1.33,
+      "2021-01-01": 1.25,
+      "2022-01-01": 1.30,
+      "2023-01-01": 1.35,
+      "2024-01-01": 1.36,
+      "2025-01-01": 1.42
+    },
+    "ZAR": {
+      "2019-01-01": 14.40,
+      "2021-01-01": 14.80,
+      "2022-01-01": 15.80,
+      "2023-01-01": 18.30,
+      "2024-01-01": 18.60,
+      "2025-01-01": 18.50
+    },
+    "GHS": {
+      "2019-01-01": 5.40,
+      "2021-01-01": 5.80,
+      "2022-01-01": 7.50,
+      "2023-01-01": 11.50,
+      "2024-01-01": 12.50,
+      "2025-01-01": 14.70
+    },
+    "KES": {
+      "2019-01-01": 101.0,
+      "2021-01-01": 109.0,
+      "2022-01-01": 113.0,
+      "2023-01-01": 130.0,
+      "2024-01-01": 155.0,
+      "2025-01-01": 129.0
+    }
+  }
+}

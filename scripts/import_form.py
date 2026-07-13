@@ -34,10 +34,44 @@ METRIC_HEADERS = {           # form column keyword -> metric field
     "team size": "staff",
     "staff": "staff",
     "year founded": "founded_year",
-    "annual revenue": "revenue_usd_annual",
-    "funding": "funding_usd",
+    "annual revenue": "revenue_annual",     # currency-neutral until the currency answer resolves it
+    "funding": "funding",                   # ditto
     "number of games": "games_count",
 }
+
+# The form asks for money in the currency the respondent actually thinks in (naira for a Nigerian
+# studio; £/€/$ for a diaspora one), plus a separate currency question. Naira and dollars get their
+# own field names; any other supported currency rides on the neutral field + a "currency" key, and
+# pipeline.py derives the USD twin from fx_rates.json either way.
+#
+# If the currency is missing or unrecognised we leave the field neutral with NO currency ON PURPOSE:
+# pipeline.validate() then warns, strict mode blocks, and the row parks in pending_review/ — because
+# silently treating ₦5,000,000 as $5,000,000 would overstate a studio's revenue by ~1,500×.
+MONEY_BY_CCY = {
+    "revenue_annual": {"NGN": "revenue_ngn_annual", "USD": "revenue_usd_annual"},
+    "funding":        {"NGN": "funding_ngn",        "USD": "funding_usd"},
+}
+CURRENCY_WORDS = {                        # form answer keyword -> ISO code (must exist in fx_rates.json)
+    "naira": "NGN", "ngn": "NGN", "₦": "NGN",
+    "dollar": "USD", "usd": "USD", "$": "USD",
+    "pound": "GBP", "gbp": "GBP", "£": "GBP",
+    "euro": "EUR", "eur": "EUR", "€": "EUR",
+    "canadian": "CAD", "cad": "CAD",
+    "rand": "ZAR", "zar": "ZAR",
+    "cedi": "GHS", "ghs": "GHS",
+    "shilling": "KES", "kes": "KES",
+}
+
+
+def normalize_currency(raw: str):
+    """Form answer -> ISO code, or None. None = unknown, and is NEVER guessed as USD."""
+    h = (raw or "").strip().lower()
+    if not h:
+        return None
+    for word, code in CURRENCY_WORDS.items():        # "₦ Naira (NGN)" -> NGN
+        if word in h:
+            return code
+    return None
 
 
 def field_for(header: str):
@@ -47,6 +81,8 @@ def field_for(header: str):
         return None
     if "email" in h:                       # in case the form collects it — we ignore it
         return None
+    if "currency" in h:                    # which unit the money answers are in
+        return "currency"
     if "name" in h and "linkedin" not in h and "other" not in h:
         return "name"
     if "how is it nigerian" in h or ("nigerian" in h and "name" not in h):
@@ -100,6 +136,23 @@ def row_to_contribution(row: dict, timestamp: str) -> dict:
                 metrics.append({"field": f[1], "value": n})
         else:
             vals[f] = v
+
+    # resolve money fields against the currency answer; unknown currency stays neutral so the
+    # pipeline flags it for review rather than defaulting it to USD
+    raw_ccy = (vals.get("currency") or "").strip()
+    ccy = normalize_currency(raw_ccy)
+    for m in metrics:
+        if m["field"] not in MONEY_BY_CCY:
+            continue
+        if not ccy:                                   # unit unknown → left neutral, parked for review
+            m["note"] = (f"unrecognised currency {raw_ccy!r} on the form response — no rate in "
+                         f"fx_rates.json, unit unknown" if raw_ccy else
+                         "currency missing on the form response — unit unknown") + ", needs review"
+        elif ccy in MONEY_BY_CCY[m["field"]]:         # ₦ / $ get their own field names
+            m["field"] = MONEY_BY_CCY[m["field"]][ccy]
+            m["currency"] = ccy
+        else:                                         # £ / € / etc: neutral field + explicit currency
+            m["currency"] = ccy
 
     # normalize dropdown text -> our enums
     type_map = {"studio": "studio", "solo": "solo", "agency": "agency", "publisher": "publisher"}

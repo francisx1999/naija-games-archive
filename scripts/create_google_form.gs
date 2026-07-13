@@ -76,10 +76,22 @@ function createNaijaGamesForm() {
       .setHelpText('e.g. 2020');
   // 13
   form.addTextItem()
-      .setTitle('Annual revenue in USD (optional)');
+      .setTitle('Annual revenue (optional)')
+      .setHelpText('Just the number — say which currency in the next question.');
   // 14
   form.addTextItem()
-      .setTitle('Funding raised in USD (optional)');
+      .setTitle('Funding raised (optional)')
+      .setHelpText('Just the number — say which currency in the next question.');
+  // 14b — the unit for the two money answers above. Without it we cannot publish them:
+  // ₦5,000,000 read as $5,000,000 would overstate revenue by ~1,500×, so a money figure with
+  // no currency is parked for human review instead of being guessed.
+  form.addMultipleChoiceItem()
+      .setTitle('Currency of the money figures above')
+      .setHelpText('Which currency did you use for revenue / funding? We convert to USD ourselves '
+                 + 'at the rate for the date you submitted — you never have to do the maths.')
+      .setChoiceValues(['₦ Naira (NGN)', '$ US Dollars (USD)', '£ Pounds (GBP)', '€ Euros (EUR)',
+                        'C$ Canadian Dollars (CAD)', 'R Rand (ZAR)', '₵ Cedi (GHS)',
+                        'KSh Shilling (KES)']);
   // 15
   form.addTextItem()
       .setTitle('Number of games shipped (optional)');

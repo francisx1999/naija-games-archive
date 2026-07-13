@@ -18,10 +18,10 @@
 
   "self_reported_metrics": [
     { "field": "total_downloads",      "value": 0, "evidence_url": "", "note": "" },
-    { "field": "revenue_usd_annual",   "value": 0, "evidence_url": "", "note": "" },
+    { "field": "revenue_ngn_annual",   "value": 0, "currency": "NGN", "evidence_url": "", "note": "report in ₦ OR $ — use revenue_usd_annual instead if your figures are in dollars" },
     { "field": "staff",                "value": 0 },
     { "field": "founded_year",         "value": 2020 },
-    { "field": "funding_usd",          "value": 0, "evidence_url": "" },
+    { "field": "funding_ngn",          "value": 0, "currency": "NGN", "evidence_url": "" },
     { "field": "games_count",          "value": 0 }
   ],
 
@@ -46,7 +46,8 @@
     "claim_status": "self_reported | unclaimed | verified",
     "rule": "Only mark submitted_by=self and claim_status=self_reported for a studio you actually represent. Add evidence_url (your LinkedIn works) so we can upgrade you to the green 'verified' tier.",
     "linkedin_url": "We store the link only — we never scrape LinkedIn. A real profile is the strongest identity/verification anchor and can double as your evidence_url.",
-    "fields_accepted": ["total_downloads", "revenue_usd_annual", "revenue_usd_lifetime", "staff", "founded_year", "funding_usd", "games_count"],
+    "fields_accepted": ["total_downloads", "revenue_ngn_annual", "revenue_usd_annual", "revenue_ngn_lifetime", "revenue_usd_lifetime", "staff", "founded_year", "funding_ngn", "funding_usd", "games_count"],
+    "currency": "Report money in whatever currency you actually track — never convert it yourself. Use revenue_ngn_annual/funding_ngn for ₦, revenue_usd_annual/funding_usd for $, or the neutral revenue_annual/funding plus \"currency\": \"GBP\" (or EUR/CAD/ZAR/GHS/KES) for anything else. We keep your raw figure and derive the USD twin at the rate in effect on your submitted_at date (fx_rates.json), recording the rate used so it can be recomputed. A money figure whose currency we can't determine is never assumed to be USD — it is held for human review.",
     "leave_blank": "Delete any metric you don't want to report — no field is required except name. Zeros are ignored."
   }
 }

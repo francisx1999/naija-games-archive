@@ -46,14 +46,36 @@ question**, so keep the wording close — you can rephrase around them, but keep
 | 10 | **Total downloads** (optional) | Short answer | numbers, commas OK |
 | 11 | **Team size** / staff (optional) | Short answer | number |
 | 12 | **Year founded** (optional) | Short answer | e.g. `2020` |
-| 13 | **Annual revenue** in USD (optional) | Short answer | number |
-| 14 | **Funding** raised in USD (optional) | Short answer | number |
+| 13 | **Annual revenue** (optional) | Short answer | number |
+| 14 | **Funding** raised (optional) | Short answer | number |
+| 14b | **Currency** of the money figures above | Multiple choice | ₦ Naira (NGN) · $ USD · £ GBP · € EUR · C$ CAD · R ZAR · ₵ GHS · KSh KES |
 | 15 | **Number of games** shipped (optional) | Short answer | number |
 | 16 | **Games shipped** — titles & platforms (optional) | Paragraph | |
 | 17 | **Anything else** the sector should know? (optional) | Paragraph | |
 
 Dropdown wording is normalized automatically (e.g. "Studio" → `studio`, "HQ in Nigeria" →
 `hq_in_ng`, "Yes — this is my studio" → a `self` claim).
+
+### Money and currency
+
+Respondents answer in the currency they actually think in — naira for a Lagos studio, £/€/$ for a
+diaspora one — so questions 13/14 ask for a bare number and **14b asks which currency it is**.
+Nobody is asked to do the conversion themselves.
+
+The importer keeps the **raw figure** (e.g. `revenue_ngn_annual`, or a neutral `revenue_annual` plus
+`"currency": "GBP"`), and the pipeline derives the **USD twin** (`revenue_usd_annual`) using the rate
+in effect **on that submission's own date**, from `fx_rates.json`. Both rows are published, and the
+derived row records the exact rate and rate-date it used — so any conversion can be recomputed, or
+corrected later by editing `fx_rates.json` and re-running the pipeline.
+
+Dating the rate is not a nicety: the naira went from roughly ₦416/$ to ₦1,550/$ between 2022 and
+2025, so converting an old naira figure at today's rate would understate that studio by ~4×.
+
+If the currency answer is blank, or is a currency with no rate in `fx_rates.json`, the money figure
+is **not** assumed to be USD — the raw value is kept and the row is parked in `pending_review/` for
+a human. Reading ₦5,000,000 as $5,000,000 would overstate that studio's revenue by roughly 1,500×,
+which is exactly the class of error the archive exists to avoid. To support a new currency, add a
+dated series for it in `fx_rates.json`.
 
 ## Step 2 — Publish the responses as CSV
 

@@ -1,6 +1,6 @@
 entity_id,entity_type,field,value,tier,source_url,submitted_by,submitted_at,evidence_url,confidence,note,recorded_at
-gamsole,studio,total_downloads,10000000,self_reported,,maintainer,2026-07-11,,,self-reported/company claim,2026-07-13T17:50:42+00:00
-gamsole,studio,games_count,35,self_reported,,maintainer,2026-07-11,,,,2026-07-13T17:50:42+00:00
-gamsole,studio,wikipedia_article,https://en.wikipedia.org/wiki/Gamsole,public_source,https://en.wikipedia.org/wiki/Gamsole,,,,,,2026-07-13T17:50:43+00:00
-maliyo-games,studio,staff,30,self_reported,,maintainer,2026-07-11,,,,2026-07-13T17:50:58+00:00
-maliyo-games,studio,founded_year,2012,self_reported,,maintainer,2026-07-11,,,,2026-07-13T17:50:58+00:00
+gamsole,studio,total_downloads,10000000,self_reported,,maintainer,2026-07-11,,,self-reported/company claim,2026-07-13T18:26:14+00:00
+gamsole,studio,games_count,35,self_reported,,maintainer,2026-07-11,,,,2026-07-13T18:26:14+00:00
+gamsole,studio,wikipedia_article,https://en.wikipedia.org/wiki/Gamsole,public_source,https://en.wikipedia.org/wiki/Gamsole,,,,,,2026-07-13T18:26:15+00:00
+maliyo-games,studio,staff,30,self_reported,,maintainer,2026-07-11,,,,2026-07-13T18:26:25+00:00
+maliyo-games,studio,founded_year,2012,self_reported,,maintainer,2026-07-11,,,,2026-07-13T18:26:25+00:00

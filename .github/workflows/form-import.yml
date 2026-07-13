@@ -35,9 +35,21 @@ jobs:
         run: |
           git config user.name  "games-archive-bot"
           git config user.email "actions@github.com"
-          git add contributions/ pending_review/ .form_imported.txt 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "chore: import Google Form responses [skip ci]"
-          git push || echo "nothing to push"
+          # Stage each path only if it exists: `git add` fails ATOMICALLY on a pathspec that
+          # matches nothing, so listing an absent pending_review/ (the normal, clean state)
+          # staged nothing at all and the import was silently dropped.
+          for p in contributions pending_review .form_imported.txt; do
+            [ -e "$p" ] && git add -A -- "$p"
+          done
+          if git diff --staged --quiet; then
+            echo "No new responses to commit."
+            exit 0
+          fi
+          git commit -m "chore: import Google Form responses [skip ci]"
+          # Another bot (or a merge) may have pushed since checkout — rebase and retry once.
+          # A push that genuinely fails must FAIL the run: a green run that quietly discarded
+          # a contributor's submission is the worst outcome for an unattended pipeline.
+          git push || { git pull --rebase && git push; }
 
       - name: Open a review issue for parked submissions
         if: steps.import.outputs.flagged != '0' && steps.import.outputs.flagged != ''

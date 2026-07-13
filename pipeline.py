@@ -183,15 +183,44 @@ class Http:
             self.s.verify = _CA
 
     def get(self, url, **kw):
+        """Fetch with retries. Returns None on failure — a flaky third-party source must never
+        kill an unattended build; the studio simply stays un-enriched and the failure is recorded
+        in the provenance manifest. Every caller already tolerates None."""
         if not self.enabled:
             return None
-        wait = self.min_interval - (time.time() - self._last)
-        if wait > 0:
-            time.sleep(wait)
-        r = self.s.get(url, timeout=20, **kw)
-        self._last = time.time()
-        self.log.append({"url": r.url, "status": r.status_code, "retrieved_at": now_iso()})
-        return r
+        for attempt in range(3):
+            wait = self.min_interval - (time.time() - self._last)
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                r = self.s.get(url, timeout=20, **kw)
+            except requests.RequestException as e:
+                self._last = time.time()
+                if attempt == 2:
+                    print(f"   ⚠ fetch failed after 3 tries: {url} ({type(e).__name__})")
+                    self.log.append({"url": url, "status": "error", "error": type(e).__name__,
+                                     "retrieved_at": now_iso()})
+                    return None
+                time.sleep(2 ** attempt)         # 1s, 2s
+                continue
+            self._last = time.time()
+            self.log.append({"url": r.url, "status": r.status_code, "retrieved_at": now_iso()})
+            if r.status_code >= 400:             # 429/503 etc: an error page is not data
+                print(f"   ⚠ fetch returned {r.status_code}: {url}")
+                return None
+            return r
+
+
+def _json(r):
+    """Response -> dict, or {} if there's no response or the body isn't JSON (an HTML error page,
+    a rate-limit notice). Same principle as Http.get: bad data from a source is not fatal."""
+    if not r:
+        return {}
+    try:
+        return r.json() or {}
+    except ValueError:
+        print(f"   ⚠ non-JSON response from {getattr(r, 'url', '?')}")
+        return {}
 
 
 # ---- contributions -----------------------------------------------------------
@@ -267,7 +296,7 @@ def wiki_lookup(http, title):
     if not r:
         return None, None
     try:
-        for _, pg in r.json().get("query", {}).get("pages", {}).items():
+        for _, pg in _json(r).get("query", {}).get("pages", {}).items():
             if "missing" in pg:
                 return None, None
             return pg.get("fullurl"), (pg.get("extract") or "")[:400]
@@ -292,17 +321,17 @@ def steam_walk(http, name):
                  params={"term": name.split()[0], "cc": "us", "l": "en"})
     if not r:
         return res
-    for item in (r.json().get("items", []) or [])[:10]:
+    for item in (_json(r).get("items", []) or [])[:10]:
         aid = item["id"]
         rd = http.get("https://store.steampowered.com/api/appdetails", params={"appids": aid})
-        node = rd.json().get(str(aid), {}) if rd else {}
+        node = _json(rd).get(str(aid), {})
         d = node.get("data") if node.get("success") else None
         if not d or not _dev_match((d.get("developers") or []) + (d.get("publishers") or []), name):
             continue
         price = (d.get("price_overview") or {}).get("final")
         price_usd = round(price / 100, 2) if price else (0.0 if d.get("is_free") else None)
         ss = http.get("https://steamspy.com/api.php", params={"request": "appdetails", "appid": aid})
-        ssj = ss.json() if ss else {}
+        ssj = _json(ss)
         reviews = (int(ssj.get("positive", 0)) + int(ssj.get("negative", 0))) if ssj.get("positive") is not None else None
         store_url = f"https://store.steampowered.com/app/{aid}/"
         game = {"title": d.get("name"), "platforms": "steam",

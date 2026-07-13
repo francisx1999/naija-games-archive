@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: 📝 Prefer a form? (non-technical)
-    url: https://docs.google.com/forms/d/e/1FAIpQLSe2gF0FxeKlNS4w3aJWM8vz-cGxRTj2GR8jA4YaNzkQl80Y9g/viewform
+    url: https://docs.google.com/forms/d/e/1FAIpQLSdXv8lVNmOJMDxLhHUYUoiQ2cqXB3rTEm1vN22IKVvj3euQLw/viewform
     about: Fill a simple Google Form — we import it into the dataset for you.
   - name: 📁 Comfortable with code? Open a PR
     url: https://github.com/francisx1999/naija-games-archive/blob/main/CONTRIBUTING.md

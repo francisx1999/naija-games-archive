@@ -51,24 +51,34 @@ MONEY_BY_CCY = {
     "revenue_annual": {"NGN": "revenue_ngn_annual", "USD": "revenue_usd_annual"},
     "funding":        {"NGN": "funding_ngn",        "USD": "funding_usd"},
 }
-CURRENCY_WORDS = {                        # form answer keyword -> ISO code (must exist in fx_rates.json)
-    "naira": "NGN", "ngn": "NGN", "₦": "NGN",
-    "dollar": "USD", "usd": "USD", "$": "USD",
-    "pound": "GBP", "gbp": "GBP", "£": "GBP",
-    "euro": "EUR", "eur": "EUR", "€": "EUR",
-    "canadian": "CAD", "cad": "CAD",
-    "rand": "ZAR", "zar": "ZAR",
-    "cedi": "GHS", "ghs": "GHS",
-    "shilling": "KES", "kes": "KES",
+ISO_CODES = ("NGN", "USD", "GBP", "EUR", "CAD", "ZAR", "GHS", "KES")
+CURRENCY_WORDS = {                        # fallback keyword -> ISO code (must exist in fx_rates.json)
+    "naira": "NGN", "₦": "NGN",
+    "canadian": "CAD",                    # before "dollar": "Canadian Dollars" is NOT USD
+    "pound": "GBP", "£": "GBP",
+    "euro": "EUR", "€": "EUR",
+    "rand": "ZAR",
+    "cedi": "GHS", "₵": "GHS",
+    "shilling": "KES",
+    "dollar": "USD", "$": "USD",          # generic, so it must be matched last
 }
 
 
 def normalize_currency(raw: str):
-    """Form answer -> ISO code, or None. None = unknown, and is NEVER guessed as USD."""
-    h = (raw or "").strip().lower()
-    if not h:
+    """Form answer -> ISO code, or None. None = unknown, and is NEVER guessed as USD.
+
+    The ISO code in the answer wins: 'C$ Canadian Dollars (CAD)' must resolve to CAD, not USD,
+    which a naive substring scan for 'dollar' would do — booking a Canadian figure as USD would
+    overstate it ~1.4×. Only if no code is present do we fall back to keywords, generic last.
+    """
+    t = (raw or "").strip()
+    if not t:
         return None
-    for word, code in CURRENCY_WORDS.items():        # "₦ Naira (NGN)" -> NGN
+    m = re.search(r"\b(" + "|".join(ISO_CODES) + r")\b", t.upper())
+    if m:
+        return m.group(1)
+    h = t.lower()
+    for word, code in CURRENCY_WORDS.items():
         if word in h:
             return code
     return None

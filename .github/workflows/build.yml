@@ -7,7 +7,7 @@ name: build-dataset
 on:
   push:
     branches: [main]
-    paths: ["contributions/**", "pipeline.py"]
+    paths: ["contributions/**", "pipeline.py", "fx_rates.json"]
   schedule:
     - cron: "0 3 1 * *"   # 03:00 UTC on the 1st of each month
   workflow_dispatch:

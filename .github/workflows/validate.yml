@@ -3,10 +3,10 @@ name: validate-contributions
 # Every PR that touches contributions/ is auto-checked, so the community can add data safely.
 on:
   pull_request:
-    paths: ["contributions/**", "pipeline.py"]
+    paths: ["contributions/**", "pipeline.py", "fx_rates.json"]
   push:
     branches: [main]
-    paths: ["contributions/**", "pipeline.py"]
+    paths: ["contributions/**", "pipeline.py", "fx_rates.json"]
 
 jobs:
   validate:

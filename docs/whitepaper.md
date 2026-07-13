@@ -108,7 +108,7 @@ derives a **USD twin** (`revenue_usd_annual`) using the exchange rate in effect 
 submission's own date**, from a dated table (`fx_rates.json`). Both rows are published; the derived
 row carries the rate and rate-date in its `note`, so any figure can be audited or recomputed.
 
-Dating the rate is not a detail. The naira moved from ~₦416/$ (2022) to ~₦1,550/$ (2025), so
+Dating the rate is not a detail. The naira moved from ₦426/$ (2022) to ₦1,518/$ (2025), so
 converting a 2022 figure at today's rate would understate that studio ~4×. Conversely, reading a
 naira figure as dollars would overstate it ~1,500× — so a money value whose currency cannot be
 determined is **never assumed to be USD**; it is held for human review rather than published.
@@ -220,11 +220,14 @@ Stated plainly, not hidden:
 - **App Store estimates are structurally weaker than Play** (no install count).
 - **Self-reports may be optimistic.** This is mitigated, not eliminated, by the verified tier,
   sanity bands, and always-visible labelling — never by presenting a claim as fact.
-- **FX rates are a published assumption, not a measurement.** USD figures derived from naira depend
-  on `fx_rates.json`; the table is dated and versioned, and every derived value records the rate it
-  used, but a different rate source (official window vs. parallel market) would yield different
-  dollar figures. Treat converted values as *derived*, and prefer the raw local-currency row when
-  the exact number matters.
+- **FX rates are OFFICIAL rates, and Nigeria's official rate was not the real one.** `fx_rates.json`
+  is built by `scripts/update_fx.py` from World Bank indicator `PA.NUS.FCRF` (official exchange
+  rate, LCU per US$, period average; CC BY 4.0) — citable and reproducible, not hand-entered. But
+  Nigeria held its official rate well below the parallel-market rate until the 2023 float (official
+  ~₦426/$ in 2022, while the street rate was far higher), so dollar figures derived for those years
+  read **high** versus what a studio could actually realise for its naira. Rates are annual period
+  averages, so within-year moves are lost. The raw local-currency figure is always kept beside the
+  derived one: prefer it when the exact number matters, and treat converted values as *derived*.
 - **Form responses are public before review.** The Google Form's responses sheet is published as CSV
   so the importer can read it without credentials; that URL is world-readable. Submissions are
   intended for a public dataset (CC BY-SA 4.0) and the form says so, but a response parked for

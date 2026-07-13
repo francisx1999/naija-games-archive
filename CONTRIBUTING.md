@@ -43,7 +43,7 @@ currency it is (the form asks; in JSON, the field name or a `"currency"` key say
 
 We keep your **raw figure** and derive the **USD equivalent** ourselves, using the exchange rate in
 effect *on the date you submitted* (from [`fx_rates.json`](fx_rates.json)) — not today's rate, since
-the naira moved from ~₦416/$ in 2022 to ~₦1,550/$ in 2025. Both rows are published, and the derived
+the naira moved from ₦426/$ in 2022 to ₦1,518/$ in 2025 (World Bank official rates). Both rows are published, and the derived
 row records the exact rate used, so anyone can check or recompute it.
 
 | You track in | Use these fields |

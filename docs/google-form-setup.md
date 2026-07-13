@@ -68,7 +68,7 @@ in effect **on that submission's own date**, from `fx_rates.json`. Both rows are
 derived row records the exact rate and rate-date it used — so any conversion can be recomputed, or
 corrected later by editing `fx_rates.json` and re-running the pipeline.
 
-Dating the rate is not a nicety: the naira went from roughly ₦416/$ to ₦1,550/$ between 2022 and
+Dating the rate is not a nicety: the naira went from ₦426/$ to ₦1,518/$ between 2022 and
 2025, so converting an old naira figure at today's rate would understate that studio by ~4×.
 
 If the currency answer is blank, or is a currency with no rate in `fx_rates.json`, the money figure

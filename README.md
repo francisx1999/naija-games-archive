@@ -77,7 +77,7 @@ babysit them.
 **💱 Report money in your own currency — never convert it yourself.** Give us the naira (or £/€/$)
 figure you actually track and say which currency it is. We keep your raw number *and* derive the USD
 equivalent at the exchange rate in effect **on your submission's date** (not today's — the naira went
-from ~₦416/$ to ~₦1,550/$ between 2022 and 2025), recording the rate on the derived row so anyone can
+from ₦426/$ in 2022 to ₦1,518/$ in 2025), recording the rate on the derived row so anyone can
 recompute it. A figure whose currency we can't determine is never assumed to be dollars; it's held
 for review. See [`CONTRIBUTING.md`](CONTRIBUTING.md#money-report-it-in-your-own-currency).
 

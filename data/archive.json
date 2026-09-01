@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-01T05:48:18+00:00",
+  "generated_at": "2026-09-01T08:09:48+00:00",
   "tiers": [
     "self_reported",
     "public_source",
@@ -24,7 +24,7 @@
       "discovery_source": "doc-appendix-a",
       "notes": "Mobile games + distribution",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:47:56+00:00"
+      "recorded_at": "2026-09-01T08:09:25+00:00"
     },
     {
       "studio_id": "gamr",
@@ -43,7 +43,7 @@
       "discovery_source": "doc-appendix-a",
       "notes": "Esports/community + games (verify type)",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:47:58+00:00"
+      "recorded_at": "2026-09-01T08:09:28+00:00"
     },
     {
       "studio_id": "gamsole",
@@ -58,11 +58,11 @@
       "submitted_by": "maintainer",
       "submitted_at": "2026-07-11",
       "wikipedia_url": "https://en.wikipedia.org/wiki/Gamsole",
-      "wikipedia_extract": "Gamsole is a Nigerian start-up which produces mobile game. Gamsole was founded by Abiola Olaniran in April 2012.",
+      "wikipedia_extract": "Gamsole is a Nigerian start-up which produces mobile games. Gamsole was founded by Abiola Olaniran in April 2012.",
       "discovery_source": "wikipedia; doc-appendix-a",
       "notes": "35+ titles; 10M+ downloads (self-reported)",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:48:01+00:00"
+      "recorded_at": "2026-09-01T08:09:31+00:00"
     },
     {
       "studio_id": "kucheza-gaming",
@@ -81,7 +81,7 @@
       "discovery_source": "doc-appendix-a",
       "notes": "Mobile games studio",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:48:03+00:00"
+      "recorded_at": "2026-09-01T08:09:33+00:00"
     },
     {
       "studio_id": "kuluya",
@@ -100,7 +100,7 @@
       "discovery_source": "doc-appendix-a; press",
       "notes": "Web/mobile casual games (largely dormant)",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:48:06+00:00"
+      "recorded_at": "2026-09-01T08:09:36+00:00"
     },
     {
       "studio_id": "kunda-kids",
@@ -119,7 +119,7 @@
       "discovery_source": "doc-appendix-a",
       "notes": "Kids edutainment; games + media",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:48:10+00:00"
+      "recorded_at": "2026-09-01T08:09:40+00:00"
     },
     {
       "studio_id": "maliyo-games",
@@ -138,7 +138,7 @@
       "discovery_source": "doc-appendix-a; press",
       "notes": "Casual/mobile studio; African-themed games",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:48:12+00:00"
+      "recorded_at": "2026-09-01T08:09:43+00:00"
     },
     {
       "studio_id": "manrad-games",
@@ -157,7 +157,7 @@
       "discovery_source": "doc-appendix-a",
       "notes": "Indie studio",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:48:15+00:00"
+      "recorded_at": "2026-09-01T08:09:45+00:00"
     },
     {
       "studio_id": "nnamdi-okwuadigbo",
@@ -176,7 +176,7 @@
       "discovery_source": "itch-longtail",
       "notes": "Placeholder for solo/indie long-tail (verify)",
       "steam_titles": 0,
-      "recorded_at": "2026-08-01T05:48:18+00:00"
+      "recorded_at": "2026-09-01T08:09:48+00:00"
     }
   ],
   "games": [],
@@ -193,7 +193,7 @@
       "evidence_url": null,
       "confidence": null,
       "note": "self-reported/company claim",
-      "recorded_at": "2026-08-01T05:47:58+00:00"
+      "recorded_at": "2026-09-01T08:09:28+00:00"
     },
     {
       "entity_id": "gamsole",
@@ -207,7 +207,7 @@
       "evidence_url": null,
       "confidence": null,
       "note": null,
-      "recorded_at": "2026-08-01T05:47:58+00:00"
+      "recorded_at": "2026-09-01T08:09:28+00:00"
     },
     {
       "entity_id": "gamsole",
@@ -221,7 +221,7 @@
       "evidence_url": null,
       "confidence": null,
       "note": null,
-      "recorded_at": "2026-08-01T05:47:59+00:00"
+      "recorded_at": "2026-09-01T08:09:30+00:00"
     },
     {
       "entity_id": "maliyo-games",
@@ -235,7 +235,7 @@
       "evidence_url": null,
       "confidence": null,
       "note": null,
-      "recorded_at": "2026-08-01T05:48:10+00:00"
+      "recorded_at": "2026-09-01T08:09:40+00:00"
     },
     {
       "entity_id": "maliyo-games",
@@ -249,7 +249,7 @@
       "evidence_url": null,
       "confidence": null,
       "note": null,
-      "recorded_at": "2026-08-01T05:48:10+00:00"
+      "recorded_at": "2026-09-01T08:09:40+00:00"
     }
   ],
   "revenue_estimates": []

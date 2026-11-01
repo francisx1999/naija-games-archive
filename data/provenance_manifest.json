@@ -1,101 +1,101 @@
 {
-  "generated_at": "2026-10-01T09:38:56+00:00",
+  "generated_at": "2026-11-01T09:56:09+00:00",
   "user_agent": "NaijaGamesArchive/0.2 (open dataset by Apex Grid Technologies; +https://www.apexgridapps.com)",
   "fetches": [
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=ChopUp&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:33+00:00"
+      "retrieved_at": "2026-11-01T09:55:46+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=ChopUp&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:34+00:00"
+      "retrieved_at": "2026-11-01T09:55:47+00:00"
     },
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Gamr&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:35+00:00"
+      "retrieved_at": "2026-11-01T09:55:48+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=Gamr&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:36+00:00"
+      "retrieved_at": "2026-11-01T09:55:50+00:00"
     },
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Gamsole&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:38+00:00"
+      "retrieved_at": "2026-11-01T09:55:51+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=Gamsole&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:39+00:00"
+      "retrieved_at": "2026-11-01T09:55:52+00:00"
     },
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Kucheza+Gaming&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:40+00:00"
+      "retrieved_at": "2026-11-01T09:55:53+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=Kucheza&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:42+00:00"
+      "retrieved_at": "2026-11-01T09:55:55+00:00"
     },
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Kuluya&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:43+00:00"
+      "retrieved_at": "2026-11-01T09:55:56+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=Kuluya&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:44+00:00"
+      "retrieved_at": "2026-11-01T09:55:58+00:00"
     },
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Kunda+Kids&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:45+00:00"
+      "retrieved_at": "2026-11-01T09:55:59+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=Kunda&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:47+00:00"
+      "retrieved_at": "2026-11-01T09:56:00+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/appdetails?appids=4245280",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:48+00:00"
+      "retrieved_at": "2026-11-01T09:56:01+00:00"
     },
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Maliyo+Games&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:49+00:00"
+      "retrieved_at": "2026-11-01T09:56:03+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=Maliyo&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:51+00:00"
+      "retrieved_at": "2026-11-01T09:56:04+00:00"
     },
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Manrad+Games&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:52+00:00"
+      "retrieved_at": "2026-11-01T09:56:06+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=Manrad&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:53+00:00"
+      "retrieved_at": "2026-11-01T09:56:07+00:00"
     },
     {
       "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&redirects=1&titles=Nnamdi+Okwuadigbo&format=json",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:54+00:00"
+      "retrieved_at": "2026-11-01T09:56:08+00:00"
     },
     {
       "url": "https://store.steampowered.com/api/storesearch/?term=Nnamdi&cc=us&l=en",
       "status": 200,
-      "retrieved_at": "2026-10-01T09:38:56+00:00"
+      "retrieved_at": "2026-11-01T09:56:09+00:00"
     }
   ]
 }
